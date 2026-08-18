@@ -65,7 +65,7 @@ class _EmberButtonState extends State<EmberButton> {
 
     switch (widget.variant) {
       case EmberButtonVariant.primary:
-        bgColor = _isHovered ? AppColors.primaryHover : AppColors.primary;
+        bgColor = _isHovered ? AppColors.primaryDark : AppColors.primary;
         textColor = Colors.white;
         border = null;
         if (_isHovered && isEnabled) {

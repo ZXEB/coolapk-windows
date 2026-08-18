@@ -33,69 +33,34 @@ class _SettingsViewState extends State<SettingsView> {
     super.dispose();
   }
 
+  void _save() {
+    SmartDialog.showToast('配置已保存');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 28),
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
         children: [
-          Text(
-            '偏好与系统设置',
-            style: AppTypography.sectionHeading(fontSize: 26),
-          ),
+          Text('设置', style: AppTypography.sectionHeading(fontSize: 20)),
           const SizedBox(height: 4),
           Text(
-            '管理桌面客户端外观、网络参数与设备特征标识',
-            style: AppTypography.small(fontSize: 13, color: AppColors.textSecondary),
+            '管理设备指纹与网络参数',
+            style: AppTypography.small(fontSize: 12, color: AppColors.textSecondary),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
 
-          // Section 1: Ember Studio Design
-          _buildSectionHeader('视觉设计体系 (Ember Studio)'),
-          const SizedBox(height: 12),
-          EmberCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 14,
-                      height: 14,
-                      decoration: const BoxDecoration(
-                        color: AppColors.primary,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      '主色调：赤陶色 (Terracotta #C2410C)',
-                      style: AppTypography.body(fontSize: 14, fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '遵循 Design.md 规范：采用 Playfair Display 衬线标题、Source Sans 3 清晰正文以及 Fira Code 代码字体，搭配温暖大地色系打造工匠质感。',
-                  style: AppTypography.small(color: AppColors.textSecondary),
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 24),
-
-          // Section 2: Device & Authentication
-          _buildSectionHeader('设备指纹与安全参数'),
-          const SizedBox(height: 12),
+          _buildSectionHeader('设备参数'),
+          const SizedBox(height: 10),
           EmberCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   '设备唯一代码 (X-App-Device)',
-                  style: AppTypography.small(fontWeight: FontWeight.w600),
+                  style: AppTypography.small(fontSize: 13, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 6),
                 EmberInput(
@@ -104,13 +69,13 @@ class _SettingsViewState extends State<SettingsView> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  '用户登录 Cookie (SESSID / Token)',
-                  style: AppTypography.small(fontWeight: FontWeight.w600),
+                  '登录 Cookie (选填)',
+                  style: AppTypography.small(fontSize: 13, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 6),
                 EmberInput(
                   controller: _cookieController,
-                  placeholder: '输入酷安 Web/App 登录 Cookie',
+                  placeholder: '粘贴 Web 端 Cookie 可登录后获取更多内容',
                 ),
                 const SizedBox(height: 16),
                 Row(
@@ -118,13 +83,11 @@ class _SettingsViewState extends State<SettingsView> {
                     EmberButton(
                       text: '保存配置',
                       size: EmberButtonSize.small,
-                      onPressed: () {
-                        SmartDialog.showToast('配置已保存');
-                      },
+                      onPressed: _save,
                     ),
                     const SizedBox(width: 12),
                     EmberButton(
-                      text: '重置默认设备号',
+                      text: '重置设备号',
                       variant: EmberButtonVariant.secondary,
                       size: EmberButtonSize.small,
                       onPressed: () {
@@ -140,23 +103,51 @@ class _SettingsViewState extends State<SettingsView> {
             ),
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: 20),
 
-          // Section 3: About
           _buildSectionHeader('关于客户端'),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           EmberCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Coolapk Windows (Ember Studio)',
-                  style: AppTypography.subhead(fontSize: 16, fontWeight: FontWeight.bold),
+                Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: AppDecorations.radiusLg,
+                      ),
+                      child: const Center(
+                        child: Text(
+                          '酷',
+                          style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '酷安 · Coolapk for Windows',
+                          style: AppTypography.subhead(fontSize: 16, fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '版本 1.1.0 · 基于 Flutter 非官方开源客户端',
+                          style: AppTypography.caption(fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 12),
                 Text(
-                  '版本 1.0.0 (Release) · 基于 Flutter 3 与开源 API 逆向规范构建',
-                  style: AppTypography.caption(color: AppColors.neutral),
+                  '本客户端通过 Coolapk 公开接口访问数据，仅供学习交流使用。数据版权归酷安（Coolapk）所有。',
+                  style: AppTypography.small(fontSize: 12.5, color: AppColors.textSecondary, height: 1.5),
                 ),
               ],
             ),
@@ -170,9 +161,9 @@ class _SettingsViewState extends State<SettingsView> {
     return Text(
       title,
       style: AppTypography.subhead(
-        fontSize: 15,
+        fontSize: 14,
         fontWeight: FontWeight.w600,
-        color: AppColors.textPrimary,
+        color: AppColors.primary,
       ),
     );
   }

@@ -3,7 +3,6 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
 import '../../theme/app_decorations.dart';
 import '../../components/avatar/ember_avatar.dart';
-import '../../components/chips/ember_chip.dart';
 import '../../logic/models/feed_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -28,6 +27,7 @@ class _FeedCardState extends State<FeedCard> {
 
   @override
   Widget build(BuildContext context) {
+    final feed = widget.feed;
     return MouseRegion(
       cursor: widget.onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onEnter: (_) => setState(() => _isHovered = true),
@@ -35,22 +35,22 @@ class _FeedCardState extends State<FeedCard> {
       child: GestureDetector(
         onTap: widget.onTap,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          margin: const EdgeInsets.only(bottom: AppDecorations.s16),
-          padding: const EdgeInsets.all(AppDecorations.s16),
+          duration: const Duration(milliseconds: 120),
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: AppDecorations.radiusLg,
             border: Border.all(
-              color: _isHovered ? AppColors.primary.withValues(alpha: 0.5) : AppColors.border,
+              color: _isHovered ? AppColors.border : AppColors.borderSubtle,
               width: 1.0,
             ),
             boxShadow: _isHovered
                 ? const [
                     BoxShadow(
-                      color: Color.fromRGBO(28, 25, 23, 0.06),
-                      blurRadius: 16,
-                      offset: Offset(0, 4),
+                      color: Color.fromRGBO(0, 0, 0, 0.06),
+                      blurRadius: 10,
+                      offset: Offset(0, 2),
                     )
                   ]
                 : null,
@@ -58,126 +58,40 @@ class _FeedCardState extends State<FeedCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header: Avatar, Name, Metadata
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  EmberAvatar(
-                    url: widget.feed.userAvatar,
-                    fallbackText: widget.feed.username,
-                    size: 38,
-                  ),
-                  const SizedBox(width: AppDecorations.s12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                widget.feed.username ?? '酷友',
-                                style: AppTypography.subhead(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            if (widget.feed.userTags != null && widget.feed.userTags!.isNotEmpty) ...[
-                              const SizedBox(width: 6),
-                              EmberChip(
-                                label: widget.feed.userTags!,
-                                variant: EmberChipVariant.accent,
-                              ),
-                            ],
-                          ],
-                        ),
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            if (widget.feed.dateline != null) ...[
-                              Text(
-                                _formatDateline(widget.feed.dateline),
-                                style: AppTypography.caption(
-                                  fontSize: 12,
-                                  color: AppColors.textMuted,
-                                ),
-                              ),
-                            ],
-                            if (widget.feed.deviceTitle != null &&
-                                widget.feed.deviceTitle!.isNotEmpty) ...[
-                              Text(
-                                ' · 来自 ${widget.feed.deviceTitle}',
-                                style: AppTypography.caption(
-                                  fontSize: 12,
-                                  color: AppColors.textMuted,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: AppDecorations.s12),
-
-              // Title (if any)
-              if (widget.feed.messageTitle != null && widget.feed.messageTitle!.isNotEmpty) ...[
+              _buildHeader(feed),
+              if (feed.messageTitle != null && feed.messageTitle!.isNotEmpty) ...[
+                const SizedBox(height: 10),
                 Text(
-                  widget.feed.messageTitle!,
-                  style: AppTypography.sectionHeading(
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
+                  feed.messageTitle!,
+                  style: AppTypography.subhead(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 6),
               ],
-
-              // Message Body
-              if (widget.feed.message != null && widget.feed.message!.isNotEmpty) ...[
+              if (feed.message != null && feed.message!.isNotEmpty) ...[
+                const SizedBox(height: 6),
                 Text(
-                  widget.feed.message!,
+                  feed.message!,
                   style: AppTypography.body(
-                    fontSize: 14,
+                    fontSize: 14.5,
                     color: AppColors.textPrimary,
-                    height: 1.5,
+                    height: 1.55,
                   ),
-                  maxLines: 5,
+                  maxLines: 6,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: AppDecorations.s12),
               ],
-
-              // Images Grid
-              if (widget.feed.picArr.isNotEmpty) ...[
-                _buildImageGrid(widget.feed.picArr),
-                const SizedBox(height: AppDecorations.s12),
+              if (feed.ttitle != null && feed.ttitle!.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                _buildLinkCard(feed),
               ],
-
-              // Footer Actions: Likes, Comments, Shares
-              Row(
-                children: [
-                  _buildActionButton(
-                    icon: Icons.thumb_up_alt_outlined,
-                    count: widget.feed.likenum,
-                  ),
-                  const SizedBox(width: AppDecorations.s24),
-                  _buildActionButton(
-                    icon: Icons.chat_bubble_outline_rounded,
-                    count: widget.feed.replynum,
-                  ),
-                  const SizedBox(width: AppDecorations.s24),
-                  _buildActionButton(
-                    icon: Icons.share_outlined,
-                    count: widget.feed.sharenum,
-                  ),
-                ],
-              ),
+              if (feed.picArr.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                _buildImageGrid(feed.picArr),
+              ],
+              const SizedBox(height: 8),
+              _buildFooter(feed),
             ],
           ),
         ),
@@ -185,12 +99,157 @@ class _FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _buildActionButton({required IconData icon, dynamic count}) {
+  Widget _buildHeader(FeedItem feed) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        EmberAvatar(
+          url: feed.userAvatar,
+          fallbackText: feed.username,
+          size: 38,
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      feed.username ?? '酷友',
+                      style: AppTypography.subhead(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if (feed.dyhName != null && feed.dyhName!.isNotEmpty) ...[
+                    const SizedBox(width: 6),
+                    _tinyTag(feed.dyhName!, color: AppColors.primary),
+                  ],
+                  if (feed.userTags != null && feed.userTags!.isNotEmpty) ...[
+                    const SizedBox(width: 6),
+                    _tinyTag(feed.userTags!),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 3),
+              Row(
+                children: [
+                  if (feed.dateline != null)
+                    Text(
+                      FeedItem.formatDateline(feed.dateline),
+                      style: AppTypography.caption(fontSize: 12),
+                    ),
+                  if (feed.deviceTitle != null && feed.deviceTitle!.isNotEmpty) ...[
+                    Text(
+                      ' · 来自 ${feed.deviceTitle}',
+                      style: AppTypography.caption(fontSize: 12),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ],
+              ),
+            ],
+          ),
+        ),
+        if (feed.feedTypeName != null && feed.feedTypeName!.isNotEmpty &&
+            feed.feedTypeName != '动态' && feed.feedTypeName != '文章')
+          _tinyTag(feed.feedTypeName!, color: AppColors.accent),
+      ],
+    );
+  }
+
+  Widget _tinyTag(String text, {Color color = AppColors.neutral}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: AppDecorations.radiusSm,
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 10,
+          color: color,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLinkCard(FeedItem feed) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceRaised,
+        borderRadius: AppDecorations.radiusMd,
+      ),
+      child: Row(
+        children: [
+          if (feed.ttpic != null && feed.ttpic!.isNotEmpty) ...[
+            ClipRRect(
+              borderRadius: AppDecorations.radiusSm,
+              child: CachedNetworkImage(
+                imageUrl: feed.ttpic!,
+                width: 44,
+                height: 44,
+                fit: BoxFit.cover,
+                errorWidget: (_, __, ___) => Container(
+                  width: 44,
+                  height: 44,
+                  color: AppColors.border,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+          ],
+          Expanded(
+            child: Text(
+              feed.ttitle ?? '',
+              style: AppTypography.small(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+                height: 1.3,
+              ),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded, size: 18, color: AppColors.neutralLight),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFooter(FeedItem feed) {
+    return Row(
+      children: [
+        _buildAction(Icons.thumb_up_alt_outlined, feed.likenum),
+        const SizedBox(width: 28),
+        _buildAction(Icons.chat_bubble_outline_rounded, feed.replynum),
+        const SizedBox(width: 28),
+        if ((feed.sharenum ?? 0).toString() != '0')
+          _buildAction(Icons.share_outlined, feed.sharenum),
+        if ((feed.favnum ?? 0).toString() != '0') ...[
+          const SizedBox(width: 28),
+          _buildAction(Icons.star_outline_rounded, feed.favnum),
+        ],
+        const Spacer(),
+        const Icon(Icons.more_horiz_rounded, size: 16, color: AppColors.neutralLight),
+      ],
+    );
+  }
+
+  Widget _buildAction(IconData icon, dynamic count) {
     final countStr = (count == null || count == 0 || count == '0') ? '' : count.toString();
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: AppColors.neutral),
+        Icon(icon, size: 15, color: AppColors.neutral),
         if (countStr.isNotEmpty) ...[
           const SizedBox(width: 4),
           Text(
@@ -210,7 +269,7 @@ class _FeedCardState extends State<FeedCard> {
       return ClipRRect(
         borderRadius: AppDecorations.radiusMd,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 280, maxWidth: 400),
+          constraints: const BoxConstraints(maxHeight: 260, maxWidth: 420),
           child: CachedNetworkImage(
             imageUrl: pics[0],
             fit: BoxFit.cover,
@@ -236,8 +295,8 @@ class _FeedCardState extends State<FeedCard> {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
-        crossAxisSpacing: 6,
-        mainAxisSpacing: 6,
+        crossAxisSpacing: 4,
+        mainAxisSpacing: 4,
         childAspectRatio: 1.0,
       ),
       itemCount: displayCount,
@@ -256,31 +315,5 @@ class _FeedCardState extends State<FeedCard> {
         );
       },
     );
-  }
-
-  String _formatDateline(dynamic dateline) {
-    if (dateline == null) return '';
-    try {
-      int timestamp = 0;
-      if (dateline is int) {
-        timestamp = dateline;
-      } else if (dateline is String) {
-        timestamp = int.tryParse(dateline) ?? 0;
-      }
-      if (timestamp == 0) return dateline.toString();
-
-      final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
-      final diff = now - timestamp;
-
-      if (diff < 60) return '刚刚';
-      if (diff < 3600) return '${diff ~/ 60}分钟前';
-      if (diff < 86400) return '${diff ~/ 3600}小时前';
-      if (diff < 86400 * 30) return '${diff ~/ 86400}天前';
-
-      final date = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
-      return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-    } catch (_) {
-      return '';
-    }
   }
 }

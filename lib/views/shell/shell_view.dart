@@ -4,6 +4,7 @@ import '../../components/navigation/ember_sidebar.dart';
 import '../../logic/models/feed_model.dart';
 import '../home/home_feed_view.dart';
 import '../feed_detail/feed_detail_view.dart';
+import '../app/app_list_view.dart';
 import '../coolpic/coolpic_view.dart';
 import '../search/search_view.dart';
 import '../settings/settings_view.dart';
@@ -63,12 +64,7 @@ class _ShellViewState extends State<ShellView> {
           },
         );
       case 1:
-        return HomeFeedView(
-          key: const ValueKey('hot_view'),
-          onFeedSelected: (feed) {
-            setState(() => _selectedFeed = feed);
-          },
-        );
+        return const AppListView();
       case 2:
         return const CoolpicView();
       case 3:

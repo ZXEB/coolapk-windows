@@ -74,9 +74,9 @@ class _CoolpicViewState extends State<CoolpicView> {
         children: [
           // Header
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             decoration: const BoxDecoration(
-              color: AppColors.background,
+              color: AppColors.surface,
               border: Border(bottom: BorderSide(color: AppColors.border, width: 1.0)),
             ),
             child: Row(
@@ -86,13 +86,13 @@ class _CoolpicViewState extends State<CoolpicView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '酷图画廊',
-                      style: AppTypography.sectionHeading(fontSize: 26),
+                      '酷图',
+                      style: AppTypography.sectionHeading(fontSize: 20),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '高清壁纸、摄影精选与视觉灵感画廊',
-                      style: AppTypography.small(fontSize: 13, color: AppColors.textSecondary),
+                      '高清壁纸、摄影精选与视觉灵感',
+                      style: AppTypography.small(fontSize: 12, color: AppColors.textSecondary),
                     ),
                   ],
                 ),

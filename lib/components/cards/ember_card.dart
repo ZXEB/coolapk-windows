@@ -45,9 +45,9 @@ class _EmberCardState extends State<EmberCard> {
         boxShadow: _isHovered && widget.onTap != null
             ? const [
                 BoxShadow(
-                  color: Color.fromRGBO(28, 25, 23, 0.06),
-                  blurRadius: 16,
-                  offset: Offset(0, 4),
+                  color: Color.fromRGBO(0, 0, 0, 0.06),
+                  blurRadius: 12,
+                  offset: Offset(0, 3),
                 )
               ]
             : null,

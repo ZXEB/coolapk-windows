@@ -1,85 +1,78 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTypography {
   AppTypography._();
 
-  // Display font: Playfair Display
-  static TextStyle display({
-    double fontSize = 64,
-    FontWeight fontWeight = FontWeight.bold,
+  static const String _fontFamily = 'Microsoft YaHei';
+
+  static const double _letterSpacing = 0.0;
+
+  static TextStyle _base({
+    double fontSize = 16,
+    FontWeight fontWeight = FontWeight.w400,
     Color color = AppColors.textPrimary,
-    double letterSpacing = -0.02,
-    double? height,
+    double height = 1.4,
   }) {
-    return GoogleFonts.playfairDisplay(
+    return TextStyle(
+      fontFamily: _fontFamily,
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
-      letterSpacing: fontSize * letterSpacing,
       height: height,
+      letterSpacing: _letterSpacing,
     );
   }
 
-  // Heading font: Playfair Display
-  static TextStyle headline({
-    double fontSize = 48,
+  static TextStyle display({
+    double fontSize = 32,
     FontWeight fontWeight = FontWeight.bold,
     Color color = AppColors.textPrimary,
-    double letterSpacing = -0.02,
+    double? height,
   }) {
-    return display(fontSize: fontSize, fontWeight: fontWeight, color: color, letterSpacing: letterSpacing);
+    return _base(fontSize: fontSize, fontWeight: fontWeight, color: color, height: height ?? 1.2);
+  }
+
+  static TextStyle headline({
+    double fontSize = 24,
+    FontWeight fontWeight = FontWeight.bold,
+    Color color = AppColors.textPrimary,
+  }) {
+    return _base(fontSize: fontSize, fontWeight: fontWeight, color: color, height: 1.3);
   }
 
   static TextStyle sectionHeading({
-    double fontSize = 28,
-    FontWeight fontWeight = FontWeight.bold,
+    double fontSize = 20,
+    FontWeight fontWeight = FontWeight.w700,
     Color color = AppColors.textPrimary,
-    double letterSpacing = -0.02,
   }) {
-    return display(fontSize: fontSize, fontWeight: fontWeight, color: color, letterSpacing: letterSpacing);
+    return _base(fontSize: fontSize, fontWeight: fontWeight, color: color, height: 1.3);
   }
 
   static TextStyle subhead({
-    double fontSize = 20,
+    double fontSize = 16,
     FontWeight fontWeight = FontWeight.w600,
     Color color = AppColors.textPrimary,
   }) {
-    return GoogleFonts.sourceSans3(
-      fontSize: fontSize,
-      fontWeight: fontWeight,
-      color: color,
-    );
+    return _base(fontSize: fontSize, fontWeight: fontWeight, color: color);
   }
 
-  // Body font: Source Sans 3 (regular & semibold)
   static TextStyle body({
-    double fontSize = 16,
+    double fontSize = 15,
     FontWeight fontWeight = FontWeight.w400,
     Color color = AppColors.textPrimary,
     double height = 1.5,
   }) {
-    return GoogleFonts.sourceSans3(
-      fontSize: fontSize,
-      fontWeight: fontWeight,
-      color: color,
-      height: height,
-    );
+    return _base(fontSize: fontSize, fontWeight: fontWeight, color: color, height: height);
   }
 
   static TextStyle small({
-    double fontSize = 14,
+    double fontSize = 13,
     FontWeight fontWeight = FontWeight.w400,
     Color color = AppColors.textSecondary,
     double height = 1.4,
   }) {
-    return GoogleFonts.sourceSans3(
-      fontSize: fontSize,
-      fontWeight: fontWeight,
-      color: color,
-      height: height,
-    );
+    return _base(fontSize: fontSize, fontWeight: fontWeight, color: color, height: height);
   }
 
   static TextStyle caption({
@@ -87,34 +80,25 @@ class AppTypography {
     FontWeight fontWeight = FontWeight.w400,
     Color color = AppColors.neutral,
   }) {
-    return GoogleFonts.sourceSans3(
-      fontSize: fontSize,
-      fontWeight: fontWeight,
-      color: color,
-    );
+    return _base(fontSize: fontSize, fontWeight: fontWeight, color: color, height: 1.3);
   }
 
   static TextStyle overline({
     double fontSize = 11,
-    FontWeight fontWeight = FontWeight.w600,
+    FontWeight fontWeight = FontWeight.w500,
     Color color = AppColors.neutral,
-    double letterSpacing = 1.2,
+    double letterSpacing = 0.5,
   }) {
-    return GoogleFonts.sourceSans3(
-      fontSize: fontSize,
-      fontWeight: fontWeight,
-      color: color,
-      letterSpacing: letterSpacing,
-    );
+    return _base(fontSize: fontSize, fontWeight: fontWeight, color: color).copyWith(letterSpacing: letterSpacing);
   }
 
-  // Code font: Fira Code
   static TextStyle code({
     double fontSize = 13,
     FontWeight fontWeight = FontWeight.w400,
     Color color = AppColors.textPrimary,
   }) {
-    return GoogleFonts.firaCode(
+    return TextStyle(
+      fontFamily: 'Consolas',
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,

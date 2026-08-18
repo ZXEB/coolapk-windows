@@ -6,6 +6,7 @@ import '../../components/buttons/ember_button.dart';
 import '../../components/cards/feed_card.dart';
 import '../../logic/models/feed_model.dart';
 import '../../logic/network/network_repo.dart';
+import '../../logic/network/api.dart';
 
 class HomeFeedView extends StatefulWidget {
   final Function(FeedItem feed)? onFeedSelected;
@@ -16,9 +17,10 @@ class HomeFeedView extends StatefulWidget {
   State<HomeFeedView> createState() => _HomeFeedViewState();
 }
 
-class _HomeFeedViewState extends State<HomeFeedView> with SingleTickerProviderStateMixin {
+class _HomeFeedViewState extends State<HomeFeedView>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final List<String> _tabs = ['头条推荐', '热门动态', '数码新讯', '好物体验'];
+  final List<String> _tabs = ['推荐', '热榜', '精选', '问答'];
   final List<List<FeedItem>> _tabFeeds = [[], [], [], []];
   final List<bool> _tabLoading = [true, false, false, false];
   final List<int> _tabPages = [1, 1, 1, 1];
@@ -59,14 +61,19 @@ class _HomeFeedViewState extends State<HomeFeedView> with SingleTickerProviderSt
     _tabPages[tabIndex] = 1;
 
     List<FeedItem> result = [];
-    if (tabIndex == 0) {
-      result = await NetworkRepo.getHomeFeeds(page: 1);
-    } else if (tabIndex == 1) {
-      result = await NetworkRepo.getDataList(url: '/feed/hotList', page: 1);
-    } else if (tabIndex == 2) {
-      result = await NetworkRepo.getDataList(url: '/topic/tagDetail?tag=数码', page: 1);
-    } else {
-      result = await NetworkRepo.getDataList(url: '/feed/digestList', page: 1);
+    switch (tabIndex) {
+      case 0:
+        result = await NetworkRepo.getHomeFeeds(page: 1);
+        break;
+      case 1:
+        result = await NetworkRepo.getDataList(url: ApiConstants.feedHotList, page: 1);
+        break;
+      case 2:
+        result = await NetworkRepo.getDataList(url: ApiConstants.feedDigestList, page: 1);
+        break;
+      case 3:
+        result = await NetworkRepo.getQuestionList(page: 1);
+        break;
     }
 
     if (mounted) {
@@ -88,14 +95,19 @@ class _HomeFeedViewState extends State<HomeFeedView> with SingleTickerProviderSt
       lastItem = _tabFeeds[tabIndex].last.id;
     }
 
-    if (tabIndex == 0) {
-      result = await NetworkRepo.getHomeFeeds(page: nextPage, lastItem: lastItem);
-    } else if (tabIndex == 1) {
-      result = await NetworkRepo.getDataList(url: '/feed/hotList', page: nextPage, lastItem: lastItem);
-    } else if (tabIndex == 2) {
-      result = await NetworkRepo.getDataList(url: '/topic/tagDetail?tag=数码', page: nextPage, lastItem: lastItem);
-    } else {
-      result = await NetworkRepo.getDataList(url: '/feed/digestList', page: nextPage, lastItem: lastItem);
+    switch (tabIndex) {
+      case 0:
+        result = await NetworkRepo.getHomeFeeds(page: nextPage, lastItem: lastItem);
+        break;
+      case 1:
+        result = await NetworkRepo.getDataList(url: ApiConstants.feedHotList, page: nextPage, lastItem: lastItem);
+        break;
+      case 2:
+        result = await NetworkRepo.getDataList(url: ApiConstants.feedDigestList, page: nextPage, lastItem: lastItem);
+        break;
+      case 3:
+        result = await NetworkRepo.getQuestionList(page: nextPage, lastItem: lastItem);
+        break;
     }
 
     if (mounted && result.isNotEmpty) {
@@ -112,11 +124,11 @@ class _HomeFeedViewState extends State<HomeFeedView> with SingleTickerProviderSt
       backgroundColor: AppColors.background,
       body: Column(
         children: [
-          // Top Bar with Serifs & Tab Filter
+          // Top bar with brand + tabs
           Container(
-            padding: const EdgeInsets.fromLTRB(28, 20, 28, 0),
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
             decoration: const BoxDecoration(
-              color: AppColors.background,
+              color: AppColors.surface,
               border: Border(bottom: BorderSide(color: AppColors.border, width: 1.0)),
             ),
             child: Column(
@@ -125,59 +137,56 @@ class _HomeFeedViewState extends State<HomeFeedView> with SingleTickerProviderSt
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    Row(
                       children: [
-                        Text(
-                          '社区动态',
-                          style: AppTypography.sectionHeading(
-                            fontSize: 26,
-                            color: AppColors.textPrimary,
+                        Container(
+                          width: 30,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            borderRadius: AppDecorations.radiusMd,
+                          ),
+                          child: const Center(
+                            child: Text(
+                              '酷',
+                              style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(width: 10),
                         Text(
-                          '发现前沿科技与优质数码创作者的精选内容',
-                          style: AppTypography.small(
-                            fontSize: 13,
-                            color: AppColors.textSecondary,
-                          ),
+                          '首页',
+                          style: AppTypography.sectionHeading(fontSize: 20),
                         ),
                       ],
                     ),
-                    Row(
-                      children: [
-                        EmberButton(
-                          text: '刷新动态',
-                          icon: const Icon(Icons.refresh_rounded, size: 16),
-                          variant: EmberButtonVariant.secondary,
-                          size: EmberButtonSize.small,
-                          onPressed: () => _loadFeeds(_tabController.index),
-                        ),
-                      ],
+                    EmberButton(
+                      text: '刷新',
+                      icon: const Icon(Icons.refresh_rounded, size: 15),
+                      variant: EmberButtonVariant.secondary,
+                      size: EmberButtonSize.small,
+                      onPressed: () => _loadFeeds(_tabController.index),
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                // Horizontal Tabs (Underline style)
+                const SizedBox(height: 14),
                 TabBar(
                   controller: _tabController,
-                  isScrollable: true,
-                  tabAlignment: TabAlignment.start,
+                  isScrollable: false,
                   dividerColor: Colors.transparent,
                   indicatorColor: AppColors.primary,
                   indicatorWeight: 2.0,
                   labelColor: AppColors.primary,
-                  unselectedLabelColor: AppColors.neutral,
+                  unselectedLabelColor: AppColors.textSecondary,
                   labelStyle: AppTypography.body(fontSize: 14, fontWeight: FontWeight.w600),
-                  unselectedLabelStyle: AppTypography.body(fontSize: 14, fontWeight: FontWeight.w400),
+                  unselectedLabelStyle: AppTypography.body(fontSize: 14),
                   tabs: _tabs.map((tab) => Tab(text: tab)).toList(),
                 ),
               ],
             ),
           ),
 
-          // Main Feed List
+          // Main feed list
           Expanded(
             child: TabBarView(
               controller: _tabController,
@@ -199,7 +208,7 @@ class _HomeFeedViewState extends State<HomeFeedView> with SingleTickerProviderSt
                         const Icon(Icons.inbox_outlined, size: 48, color: AppColors.neutral),
                         const SizedBox(height: 12),
                         Text(
-                          '暂无动态数据',
+                          '暂无数据',
                           style: AppTypography.body(color: AppColors.neutral),
                         ),
                         const SizedBox(height: 16),
@@ -216,7 +225,7 @@ class _HomeFeedViewState extends State<HomeFeedView> with SingleTickerProviderSt
 
                 return ListView.builder(
                   controller: index == _tabController.index ? _scrollController : null,
-                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   itemCount: _tabFeeds[index].length + 1,
                   itemBuilder: (context, itemIdx) {
                     if (itemIdx == _tabFeeds[index].length) {
@@ -224,7 +233,7 @@ class _HomeFeedViewState extends State<HomeFeedView> with SingleTickerProviderSt
                         padding: const EdgeInsets.symmetric(vertical: 24),
                         child: Center(
                           child: Text(
-                            '— 已加载全部精彩内容 —',
+                            '— 已经到底了 —',
                             style: AppTypography.caption(color: AppColors.neutralLight),
                           ),
                         ),

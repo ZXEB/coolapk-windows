@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+import '../models/apk_model.dart';
 import 'api.dart';
 import 'request.dart';
 import '../models/feed_model.dart';
@@ -8,7 +8,7 @@ class NetworkRepo {
 
   static final Request _request = Request();
 
-  // 获取首页数据流 (推荐/头条)
+  // 获取首页数据流 (推荐)
   static Future<List<FeedItem>> getHomeFeeds({
     int page = 1,
     dynamic firstItem,
@@ -29,7 +29,7 @@ class NetworkRepo {
     }
   }
 
-  // 获取动态列表 (如热榜、新帖等)
+  // 获取动态列表 (热榜 / 精选)
   static Future<List<FeedItem>> getDataList({
     required String url,
     int page = 1,
@@ -60,7 +60,7 @@ class NetworkRepo {
         queryParameters: {'id': id},
       );
       if (res.data != null && res.data['data'] != null) {
-        return FeedItem.fromJson(res.data['data']);
+        return FeedItem.fromJson(Map<String, dynamic>.from(res.data['data']));
       }
     } catch (e) {
       // ignore
@@ -87,8 +87,8 @@ class NetworkRepo {
       );
       if (res.data != null && res.data['data'] is List) {
         return (res.data['data'] as List)
-            .whereType<Map<String, dynamic>>()
-            .map((e) => ReplyItem.fromJson(e))
+            .whereType<Map>()
+            .map((e) => ReplyItem.fromJson(Map<String, dynamic>.from(e)))
             .toList();
       }
     } catch (e) {
@@ -108,7 +108,7 @@ class NetworkRepo {
       final res = await _request.get(
         ApiConstants.pictureList,
         queryParameters: {
-          'tag': tag,
+          if (tag.isNotEmpty) 'tag': tag,
           'page': page,
           if (firstItem != null) 'firstItem': firstItem,
           if (lastItem != null) 'lastItem': lastItem,
@@ -120,7 +120,7 @@ class NetworkRepo {
     }
   }
 
-  // 搜索
+  // 搜索 (type: feed / app / user / topic / dyh)
   static Future<List<FeedItem>> search({
     required String keyword,
     String type = 'feed',
@@ -141,6 +141,127 @@ class NetworkRepo {
     }
   }
 
+  // 应用列表 (应用榜)
+  static Future<List<ApkItem>> getAppList({
+    int page = 1,
+    dynamic firstItem,
+    dynamic lastItem,
+  }) async {
+    try {
+      final res = await _request.get(
+        ApiConstants.apkHotList,
+        queryParameters: {
+          'page': page,
+          if (firstItem != null) 'firstItem': firstItem,
+          if (lastItem != null) 'lastItem': lastItem,
+        },
+      );
+      final data = res.data;
+      final rawList = data is Map ? data['data'] : data;
+      if (rawList is List) {
+        return rawList
+            .whereType<Map>()
+            .map((e) => ApkItem.fromJson(Map<String, dynamic>.from(e)))
+            .toList();
+      }
+    } catch (e) {
+      // ignore
+    }
+    return [];
+  }
+
+  // 应用详情
+  static Future<ApkItem?> getApkDetail(dynamic id) async {
+    try {
+      final res = await _request.get(
+        ApiConstants.apkDetail,
+        queryParameters: {'id': id},
+      );
+      if (res.data != null && res.data['data'] is Map) {
+        return ApkItem.fromJson(Map<String, dynamic>.from(res.data['data']));
+      }
+    } catch (e) {
+      // ignore
+    }
+    return null;
+  }
+
+  // 问答列表
+  static Future<List<FeedItem>> getQuestionList({
+    int page = 1,
+    dynamic firstItem,
+    dynamic lastItem,
+  }) async {
+    try {
+      final res = await _request.get(
+        ApiConstants.questionList,
+        queryParameters: {
+          'page': page,
+          if (firstItem != null) 'firstItem': firstItem,
+          if (lastItem != null) 'lastItem': lastItem,
+        },
+      );
+      return _parseFeedList(res.data);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  // 话题详情
+  static Future<Map<String, dynamic>?> getTagDetail(String tag) async {
+    try {
+      final res = await _request.get(
+        ApiConstants.tagDetail,
+        queryParameters: {'tag': tag, 'page': 1},
+      );
+      if (res.data != null && res.data['data'] is Map) {
+        return Map<String, dynamic>.from(res.data['data']);
+      }
+    } catch (e) {
+      // ignore
+    }
+    return null;
+  }
+
+  // 用户主页
+  static Future<UserProfile?> getUserProfile(dynamic uid) async {
+    try {
+      final res = await _request.get(
+        ApiConstants.userProfile,
+        queryParameters: {'uid': uid},
+      );
+      if (res.data != null && res.data['data'] is Map) {
+        return UserProfile.fromJson(Map<String, dynamic>.from(res.data['data']));
+      }
+    } catch (e) {
+      // ignore
+    }
+    return null;
+  }
+
+  // 用户动态
+  static Future<List<FeedItem>> getUserFeeds({
+    required dynamic uid,
+    int page = 1,
+    dynamic firstItem,
+    dynamic lastItem,
+  }) async {
+    try {
+      final res = await _request.get(
+        ApiConstants.userFeedList,
+        queryParameters: {
+          'uid': uid,
+          'page': page,
+          if (firstItem != null) 'firstItem': firstItem,
+          if (lastItem != null) 'lastItem': lastItem,
+        },
+      );
+      return _parseFeedList(res.data);
+    } catch (e) {
+      return [];
+    }
+  }
+
   static List<FeedItem> _parseFeedList(dynamic data) {
     if (data == null) return [];
     final List<FeedItem> list = [];
@@ -148,15 +269,20 @@ class NetworkRepo {
 
     if (rawList is List) {
       for (final item in rawList) {
-        if (item is Map<String, dynamic>) {
+        if (item is Map) {
+          final map = Map<String, dynamic>.from(item);
           // 排除纯结构性空卡片或广告
-          final entityType = item['entityType']?.toString();
+          final entityType = map['entityType']?.toString();
           if (entityType == 'feed' ||
               entityType == 'picture' ||
               entityType == 'article' ||
-              item.containsKey('message') ||
-              item.containsKey('title')) {
-            list.add(FeedItem.fromJson(item));
+              entityType == 'question' ||
+              entityType == 'apk' ||
+              entityType == 'dyh' ||
+              map.containsKey('message') ||
+              map.containsKey('message_title') ||
+              map.containsKey('title')) {
+            list.add(FeedItem.fromJson(map));
           }
         }
       }

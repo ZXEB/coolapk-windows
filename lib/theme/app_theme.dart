@@ -1,11 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
-class EmberTheme {
-  EmberTheme._();
+class AppTheme {
+  AppTheme._();
 
   static ThemeData get lightTheme {
+    const scheme = ColorScheme(
+      brightness: Brightness.light,
+      primary: AppColors.primary,
+      onPrimary: Colors.white,
+      secondary: AppColors.primary,
+      onSecondary: Colors.white,
+      error: AppColors.error,
+      onError: Colors.white,
+      surface: AppColors.surface,
+      onSurface: AppColors.textPrimary,
+      surfaceContainerHighest: AppColors.surfaceRaised,
+      outline: AppColors.border,
+    );
+
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
@@ -14,32 +27,32 @@ class EmberTheme {
       canvasColor: AppColors.surface,
       cardColor: AppColors.surface,
       dividerColor: AppColors.border,
-      fontFamily: GoogleFonts.sourceSans3().fontFamily,
-      colorScheme: const ColorScheme(
-        brightness: Brightness.light,
-        primary: AppColors.primary,
-        onPrimary: Colors.white,
-        secondary: AppColors.accent,
-        onSecondary: Colors.white,
-        error: AppColors.error,
-        onError: Colors.white,
-        surface: AppColors.surface,
-        onSurface: AppColors.textPrimary,
-        surfaceContainerHighest: AppColors.surfaceRaised,
-        outline: AppColors.border,
-      ),
+      colorScheme: scheme,
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.surface,
         elevation: 0,
-        scrolledUnderElevation: 0.5,
+        scrolledUnderElevation: 1,
         centerTitle: false,
         iconTheme: IconThemeData(color: AppColors.textPrimary),
+        titleTextStyle: TextStyle(
+          color: AppColors.textPrimary,
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
+        ),
       ),
+      tabBarTheme: const TabBarThemeData(
+        labelColor: AppColors.primary,
+        unselectedLabelColor: AppColors.textSecondary,
+        indicatorColor: AppColors.primary,
+        dividerColor: Colors.transparent,
+      ),
+      chipTheme: const ChipThemeData(backgroundColor: AppColors.surfaceRaised),
       scrollbarTheme: ScrollbarThemeData(
-        thumbColor: WidgetStateProperty.all(AppColors.neutralLight.withValues(alpha: 0.4)),
+        thumbColor: WidgetStateProperty.all(AppColors.neutralLight.withValues(alpha: 0.5)),
         radius: const Radius.circular(4),
         thickness: WidgetStateProperty.all(6),
       ),
+      splashFactory: InkRipple.splashFactory,
     );
   }
 }

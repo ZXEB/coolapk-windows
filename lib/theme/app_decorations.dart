@@ -16,10 +16,10 @@ class AppDecorations {
   static const double s48 = 48.0;
   static const double s64 = 64.0;
 
-  // Border Radii
+  // Border Radii (酷安官方风格: 圆角较小)
   static const BorderRadius radiusSm = BorderRadius.all(Radius.circular(4.0));
-  static const BorderRadius radiusMd = BorderRadius.all(Radius.circular(8.0)); // buttons, inputs
-  static const BorderRadius radiusLg = BorderRadius.all(Radius.circular(12.0)); // cards, panels, modals
+  static const BorderRadius radiusMd = BorderRadius.all(Radius.circular(6.0)); // buttons, inputs
+  static const BorderRadius radiusLg = BorderRadius.all(Radius.circular(8.0)); // cards
   static const BorderRadius radiusFull = BorderRadius.all(Radius.circular(9999.0)); // pills, avatars
 
   // Card Decoration
@@ -39,9 +39,9 @@ class AppDecorations {
       boxShadow: isHovered
           ? const [
               BoxShadow(
-                color: Color.fromRGBO(28, 25, 23, 0.06),
-                blurRadius: 16,
-                offset: Offset(0, 4),
+                color: Color.fromRGBO(0, 0, 0, 0.05),
+                blurRadius: 12,
+                offset: Offset(0, 3),
               )
             ]
           : null,
@@ -51,7 +51,7 @@ class AppDecorations {
   // Button Hover Glow
   static List<BoxShadow> primaryButtonGlow = const [
     BoxShadow(
-      color: Color.fromRGBO(194, 65, 12, 0.25),
+      color: Color.fromRGBO(80, 153, 255, 0.35),
       blurRadius: 12,
       offset: Offset(0, 4),
     ),

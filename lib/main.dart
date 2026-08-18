@@ -19,7 +19,7 @@ void main() async {
         size: Size(1100, 780),
         minimumSize: Size(900, 600),
         center: true,
-        title: '酷安 (Ember Edition)',
+        title: '酷安 · Coolapk for Windows',
       );
       windowManager.waitUntilReadyToShow(windowOptions, () async {
         await windowManager.show();
@@ -40,9 +40,9 @@ class CoolapkApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: '酷安 - Ember Edition',
+      title: '酷安 · Coolapk for Windows',
       debugShowCheckedModeBanner: false,
-      theme: EmberTheme.lightTheme,
+      theme: AppTheme.lightTheme,
       navigatorObservers: [FlutterSmartDialog.observer],
       builder: FlutterSmartDialog.init(),
       home: const ShellView(),

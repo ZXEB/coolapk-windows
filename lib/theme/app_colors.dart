@@ -3,39 +3,38 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Primary Terracotta
-  static const Color primary = Color(0xFFC2410C); // Terracotta — CTAs, active states, links
-  static const Color primaryHover = Color(0xFF9A3412); // Burnt sienna — hover states
-  static const Color primaryLight = Color(0xFFFFF7ED); // Very subtle warm tint
-  static const Color primaryRings = Color(0x1FC2410C); // Focus ring (12% opacity)
+  // 酷安官方主题色
+  static const Color primary = Color(0xFF5099FF); // 酷安蓝
+  static const Color primaryDark = Color(0xFF3A7BFD); // 按压态
+  static const Color primaryLight = Color(0xFFEBF3FF); // 浅蓝背景/标签
+  static const Color primaryRings = Color(0x335099FF); // 聚焦光环
 
-  // Accent
-  static const Color accent = Color(0xFFF59E0B); // Amber — notifications, badges, highlights
-  static const Color accentHover = Color(0xFFD97706);
-  static const Color accentLight = Color(0xFFFEF3C7);
+  // 点缀
+  static const Color accent = Color(0xFFFF9D00); // 橙色: 高亮、精选
+  static const Color accentLight = Color(0xFFFFF4E2);
 
-  // Neutrals
-  static const Color neutral = Color(0xFF78716C); // Stone — muted text, placeholders, metadata
-  static const Color neutralLight = Color(0xFFA8A29E);
-  static const Color neutralDark = Color(0xFF44403C);
+  // 中性色
+  static const Color neutral = Color(0xFF999999); // 次要文字
+  static const Color neutralLight = Color(0xFFBBBBBB);
+  static const Color neutralDark = Color(0xFF4D4D4D);
 
-  // Surfaces & Backgrounds
-  static const Color background = Color(0xFFFAFAF9); // Warm white page background
-  static const Color surface = Color(0xFFF5F5F4); // Cards, panels, modals
-  static const Color surfaceRaised = Color(0xFFE7E5E4); // Hover states, selected rows, active tabs
-  static const Color surfaceElevated = Color(0xFFFFFFFF); // Highest contrast card surface
+  // 背景与表面
+  static const Color background = Color(0xFFF6F7F9); // 页面浅灰背景
+  static const Color surface = Color(0xFFFFFFFF); // 卡片/面板 白色
+  static const Color surfaceRaised = Color(0xFFF2F3F5); // 悬停/选中
+  static const Color surfaceElevated = Color(0xFFFFFFFF);
 
-  // Typography
-  static const Color textPrimary = Color(0xFF1C1917); // Warm near-black
-  static const Color textSecondary = Color(0xFF57534E); // Warm gray
-  static const Color textMuted = Color(0xFF78716C); // Stone
+  // 文字
+  static const Color textPrimary = Color(0xFF1A1A1A);
+  static const Color textSecondary = Color(0xFF666666);
+  static const Color textMuted = Color(0xFF999999);
 
-  // Borders & Dividers
-  static const Color border = Color(0xFFD6D3D1); // Warm gray borders
-  static const Color borderSubtle = Color(0xFFE7E5E4); // Lighter divider
+  // 边框
+  static const Color border = Color(0xFFE8E9EB);
+  static const Color borderSubtle = Color(0xFFF2F3F5);
 
-  // Semantics
-  static const Color success = Color(0xFF16A34A); // Completed tasks, approved items
-  static const Color warning = Color(0xFFD97706); // Due soon, needs attention
-  static const Color error = Color(0xFFDC2626); // Overdue, failed, destructive actions
+  // 语义色
+  static const Color success = Color(0xFF00AA4A);
+  static const Color warning = Color(0xFFFF9500);
+  static const Color error = Color(0xFFF44336);
 }
