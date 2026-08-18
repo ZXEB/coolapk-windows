@@ -1,0 +1,33 @@
+name: coolapk
+description: "A modern Windows Coolapk desktop client following Ember Studio design system."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.4.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  get: ^4.6.6
+  dio: ^5.5.0+1
+  crypto: ^3.0.3
+  bcrypt: ^1.1.3
+  google_fonts: ^6.2.1
+  cached_network_image: ^3.4.0
+  flutter_smart_dialog: ^4.9.7+9
+  window_manager: ^0.5.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  intl: ^0.20.2
+  url_launcher: ^6.3.0
+  path_provider: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
